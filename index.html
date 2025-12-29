@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saldo Diamond Dinamis - Fixed</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background-color: #f4f4f4; 
+            font-family: Arial, sans-serif;
+            margin: 0;
+        }
+
+        #capture-area {
+            padding: 20px;
+            background: transparent;
+        }
+
+        .balance-container {
+            display: inline-flex;
+            align-items: center;
+            background-color: #d1f3ff; 
+            border-radius: 50px;       
+            padding: 8px 12px; 
+            min-width: 100px;          
+            gap: 10px;                 
+        }
+
+        .diamond-icon {
+            width: 32px; /* Ukuran disesuaikan agar proporsional */
+            height: auto;
+            display: block;
+        }
+
+        .amount {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            white-space: nowrap;
+            line-height: 1;
+        }
+
+        .plus-button {
+            width: 32px;               
+            height: 32px;
+            cursor: pointer;
+        }
+
+        .menu-panel {
+            margin-top: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        input {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            width: 180px;
+            font-size: 16px;
+            text-align: center;
+        }
+
+        .btn-download {
+            background-color: #2196F3;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="capture-area">
+        <div class="balance-container">
+            <img src="https://raw.githubusercontent.com/ramadhani01/hdi/refs/heads/main/diamond.png" alt="Diamond" class="diamond-icon">
+            <div id="display-amount" class="amount">526400</div>
+            <img src="https://raw.githubusercontent.com/ramadhani01/hdi/d72efea369a36bebe1a30565d5b44b260c9614c3/plus.png" alt="Add" class="plus-button">
+        </div>
+    </div>
+
+    <div class="menu-panel">
+        <label style="display:block; margin-bottom:8px;">Ganti Nominal Saldo:</label>
+        <input type="number" id="input-saldo" value="526400" oninput="updateSaldo()"><br>
+        <button class="btn-download" onclick="downloadImage()">Download PNG Transparan</button>
+    </div>
+
+    <script>
+        function updateSaldo() {
+            const input = document.getElementById('input-saldo');
+            const display = document.getElementById('display-amount');
+            display.innerText = input.value;
+        }
+
+        function downloadImage() {
+            const area = document.getElementById('capture-area');
+            
+            // Tambahkan useCORS agar gambar dari Imgur bisa dipotret
+            html2canvas(area, {
+                backgroundColor: null,
+                useCORS: true,
+                scale: 3
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = 'saldo-' + document.getElementById('input-saldo').value + '.png';
+                link.href = canvas.toDataURL("image/png");
+                link.click();
+            });
+        }
+    </script>
+
+</body>
+</html>
